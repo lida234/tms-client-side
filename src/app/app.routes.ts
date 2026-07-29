@@ -1,3 +1,17 @@
-import { Routes } from '@angular/router';
+import { Routes } from "@angular/router";
+export const routes: Routes = [
+    {
+        path: "dashboard",
+        loadComponent: () =>
+            import("./features/student-dashboard/student-dashboard.component").then(
+            (m) => m.StudentDashboardComponent,),
+    },
 
-export const routes: Routes = [];
+    {
+        path: 'courses/:id',
+        loadComponent: () => import('./features/course-detail/course-detail.component')
+        .then(m => m.CourseDetailComponent)
+    },
+    
+    { path: "", redirectTo: "dashboard", pathMatch: "full" },
+];
