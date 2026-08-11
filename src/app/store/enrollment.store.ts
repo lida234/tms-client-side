@@ -35,12 +35,12 @@ export const EnrollmentStore = signalStore(
 
   withMethods((store, api = inject(EnrollmentService)) => ({
     addEnrollment: (enrollment: Enrollment) => {
-      
-    patchState(
-      store,
-      addEntity(enrollment)
-    );
-  },
+
+      patchState(
+        store,
+        addEntity(enrollment)
+      );
+    },
     loadEnrollments: rxMethod<void>(
       pipe(
         tap(() =>
@@ -89,31 +89,31 @@ export const EnrollmentStore = signalStore(
           );
         }),
 
-        concatMap((id) =>
-          api.approve(id).pipe(
-            catchError(() => {
-              patchState(
-                store,
-                updateEntity({
-                  id,
-                  changes: {
-                    status: "Pending",
-                  },
-                })
-              );
+        // concatMap((id) =>
+        //   api.approve(id).pipe(
+        //     catchError(() => {
+        //       patchState(
+        //         store,
+        //         updateEntity({
+        //           id,
+        //           changes: {
+        //             status: "Pending",
+        //           },
+        //         })
+        //       );
 
-              patchState(store, {
-                error:
-                  "Server rejected the approval. Check enrollment constraints.",
-              });
+        //       patchState(store, {
+        //         error:
+        //           "Server rejected the approval. Check enrollment constraints.",
+        //       });
 
-              return EMPTY;
-            })
-          )
-        )
+        //       return EMPTY;
+        //     })
+        //   )
+        // )
       )
     ),
   }))
 
-  
+
 );
