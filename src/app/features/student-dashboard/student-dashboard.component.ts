@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: "app-student-dashboard",
   standalone: true,
-  imports: [CourseCardComponent, RouterLink,EnrollmentListComponent],
+  imports: [CourseCardComponent, RouterLink],
   templateUrl: "./student-dashboard.component.html",
   styleUrl: "./student-dashboard.component.scss",
 })

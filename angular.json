@@ -64,15 +64,20 @@
             "production": {
               "buildTarget": "tms-client-side:build:production"
             },
+            "options": {
+              "proxyConfig": "proxy.conf.json"
+                },
             "development": {
               "buildTarget": "tms-client-side:build:development"
             }
           },
+          
           "defaultConfiguration": "development"
         },
         "test": {
           "builder": "@angular/build:unit-test"
         }
+        
       }
     }
   }
