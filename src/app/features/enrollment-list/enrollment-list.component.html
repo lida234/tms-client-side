@@ -4,6 +4,7 @@
   matSort
   class="mat-elevation-z8"
 >
+
   <ng-container matColumnDef="studentName">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       Student
@@ -61,3 +62,7 @@
   showFirstLastButtons
 >
 </mat-paginator>
+
+<h3>
+    <a [routerLink]="['/dashboard']"> Enroll </a>
+  </h3>

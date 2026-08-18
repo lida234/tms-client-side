@@ -2,12 +2,13 @@ import { Component, inject, OnInit, effect, viewChild, ChangeDetectionStrategy }
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator';
 import { MatSortModule, MatSort } from '@angular/material/sort';
+import { RouterLink } from "@angular/router";
 import { Enrollment } from '../../models/enrollment.model';
 import { EnrollmentStore } from '../../store/enrollment.store';
 @Component({
   selector: 'tms-enrollment-list',
   standalone: true,
-  imports: [MatTableModule, MatPaginatorModule, MatSortModule, ],
+  imports: [MatTableModule, MatPaginatorModule, MatSortModule, RouterLink],
   templateUrl: './enrollment-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

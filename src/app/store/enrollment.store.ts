@@ -11,6 +11,7 @@ import {
   setAllEntities,
   updateEntity,
   addEntity,
+  addEntities
 } from "@ngrx/signals/entities";
 import { rxMethod } from "@ngrx/signals/rxjs-interop";
 import {
@@ -78,41 +79,41 @@ export const EnrollmentStore = signalStore(
         )
       ),
 
-      loadEnrollments: rxMethod<void>(
-        pipe(
-          tap(() =>
-            patchState(store, {
-              isLoading: true,
-              error: null,
-            })
-          ),
+     loadEnrollments: rxMethod<void>(
+  pipe(
+    tap(() =>
+      patchState(store, {
+        isLoading: true,
+        error: null,
+      })
+    ),
 
-          concatMap(() =>
-            api.getAll().pipe(
-              tap((rows) =>
-                patchState(
-                  store,
-                  setAllEntities(rows),
-                  {
-                    isLoading: false,
-                  }
-                )
-              ),
-
-              catchError((err) => {
-                patchState(store, {
-                  isLoading: false,
-                  error:
-                    err.message ??
-                    "Failed to load enrollments.",
-                });
-
-                return EMPTY;
-              })
-            )
+    concatMap(() =>
+      api.getAll().pipe(
+        tap((rows) =>
+          patchState(
+            store,
+            addEntities(rows),
+            {
+              isLoading: false,
+            }
           )
-        )
-      ),
+        ),
+
+        catchError((err) => {
+          patchState(store, {
+            isLoading: false,
+            error:
+              err.message ??
+              "Failed to load enrollments.",
+          });
+
+          return EMPTY;
+        })
+      )
+    )
+  )
+),
 
       approveEnrollment: rxMethod<string>(
         pipe(

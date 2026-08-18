@@ -39,7 +39,7 @@ export class StudentDashboardComponent {
 
   this.enrollmentStore.addEnrollment({
     id: crypto.randomUUID(),
-    studentId: 1,
+    studentId: 10,
     studentName: this.studentName(),
     courseId: course.id,
     courseName: course.title,
