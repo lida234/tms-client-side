@@ -36,5 +36,13 @@ export const routes: Routes = [
                 .then(m => m.GradeSubmissionComponent)
     },
 
+
+    {
+
+        path: 'login',
+        loadComponent: () =>import('./features/login/login.component')
+                .then(m => m.Login)
+    },
+
     { path: "", redirectTo: "dashboard", pathMatch: "full" },
 ];
